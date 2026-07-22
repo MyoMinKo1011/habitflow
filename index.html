@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <title>Habitflow — Build a better rhythm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#today" aria-label="Habitflow home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>habitflow</span>
+        </a>
+
+        <div class="sidebar-group">
+          <p class="sidebar-label">Workspace</p>
+          <nav class="nav-list">
+            <a class="nav-item active" href="#today"><span class="nav-icon">◷</span>Today</a>
+            <a class="nav-item" href="#habits"><span class="nav-icon">✓</span>My habits</a>
+            <a class="nav-item" href="#insights"><span class="nav-icon">▥</span>Insights</a>
+          </nav>
+        </div>
+
+        <div class="sidebar-group collection-group">
+          <div class="sidebar-label-row"><p class="sidebar-label">Collections</p><button class="icon-button" id="addCollection" aria-label="Add collection">+</button></div>
+          <div class="collection-list">
+            <button class="collection-item"><span class="collection-dot coral"></span>Wellness<span class="collection-count">3</span></button>
+            <button class="collection-item"><span class="collection-dot blue"></span>Focus<span class="collection-count">2</span></button>
+          </div>
+        </div>
+
+        <div class="sidebar-bottom">
+          <button class="nav-item settings-item"><span class="nav-icon">⚙</span>Settings</button>
+          <div class="profile-card">
+            <div class="avatar">AM</div>
+            <div><strong>Alex Morgan</strong><span>Free plan</span></div>
+            <span class="more-icon">•••</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="today">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+          <div class="breadcrumbs"><span>Workspace</span><span>/</span><strong>Today</strong></div>
+          <div class="topbar-actions"><button class="help-button" aria-label="Help">?</button><button class="avatar small-avatar">AM</button></div>
+        </header>
+
+        <div class="content-wrap">
+          <section class="welcome-row">
+            <div>
+              <p class="eyebrow">Tuesday, July 22, 2026</p>
+              <h1>Good morning, Alex <span class="wave">✦</span></h1>
+              <p class="subheading">Small steps, repeated daily, become big changes.</p>
+            </div>
+            <button class="primary-button" id="openModal"><span>+</span> Add habit</button>
+          </section>
+
+          <section class="hero-grid" aria-label="Daily overview">
+            <article class="progress-card">
+              <div class="progress-copy">
+                <div class="section-kicker">Daily progress <span class="sparkle">✦</span></div>
+                <h2><span id="completedCount">3</span> of <span id="totalCount">5</span> habits done</h2>
+                <p id="progressMessage">You’re building a strong rhythm. Keep going!</p>
+                <div class="progress-bar"><span id="progressBar"></span></div>
+                <div class="progress-footer"><span><strong id="progressPercent">60%</strong> complete</span><span>Goal: 100%</span></div>
+              </div>
+              <div class="progress-ring" id="progressRing" aria-label="60 percent complete"><div><strong id="ringPercent">60%</strong><span>today</span></div></div>
+            </article>
+            <article class="quote-card"><div class="quote-mark">“</div><p>We are what we repeatedly do. Excellence, then, is not an act, but a habit.</p><span>— Will Durant</span><div class="quote-orb orb-one"></div><div class="quote-orb orb-two"></div></article>
+          </section>
+
+          <section class="week-section">
+            <div class="section-heading"><div><h2>Your week</h2><p>Stay consistent, one day at a time.</p></div><button class="text-button">View history <span>→</span></button></div>
+            <div class="week-grid" id="weekGrid" aria-label="Weekly completion"></div>
+          </section>
+
+          <section class="habits-section" id="habits">
+            <div class="section-heading"><div><h2>Today’s habits</h2><p id="habitSummary">3 completed · 2 remaining</p></div><button class="filter-button" id="filterButton">All habits <span>⌄</span></button></div>
+            <div class="habit-list" id="habitList"></div>
+          </section>
+
+          <section class="insights-section" id="insights">
+            <div class="section-heading"><div><h2>Your insights</h2><p>A quick look at your momentum.</p></div></div>
+            <div class="insight-grid"><article class="insight-card"><span class="insight-icon orange">↗</span><div><strong>12 days</strong><span>Best streak</span></div><small>+3 this month</small></article><article class="insight-card"><span class="insight-icon violet">⌁</span><div><strong>84%</strong><span>Consistency</span></div><small>+8% this month</small></article><article class="insight-card"><span class="insight-icon green">♧</span><div><strong>24</strong><span>Habits completed</span></div><small>+6 this week</small></article></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+        <p class="eyebrow">New routine</p><h2 id="modalTitle">Add a habit</h2><p class="modal-description">Choose one small action you’d like to make part of your day.</p>
+        <form id="habitForm"><label for="habitName">Habit name</label><input id="habitName" name="habitName" type="text" placeholder="e.g. Read for 20 minutes" maxlength="42" required /><label for="habitIcon">Pick an icon</label><div class="icon-picker" id="iconPicker"><button type="button" class="picked" data-icon="✦">✦</button><button type="button" data-icon="◒">◒</button><button type="button" data-icon="♧">♧</button><button type="button" data-icon="⌁">⌁</button><button type="button" data-icon="☼">☼</button></div><button class="primary-button full-button" type="submit">Create habit</button></form>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </body>
+</html>
